@@ -1,4 +1,21 @@
-"iPhone10,2": "iPhone 8 Plus",
+import Foundation
+import UIKit
+
+struct DeviceInfoManager {
+    static func machineIdentifier() -> String {
+        var systemInfo = utsname()
+        uname(&systemInfo)
+        let machineMirror = Mirror(reflecting: systemInfo.machine)
+        return machineMirror.children.reduce("") { identifier, element in
+            guard let value = element.value as? Int8, value != 0 else { return identifier }
+            return identifier + String(UnicodeScalar(UInt8(value)))
+        }
+    }
+
+    static func deviceName() -> String {
+        let id = machineIdentifier()
+        let map: [String: String] = [
+            "iPhone10,2": "iPhone 8 Plus",
             "iPhone10,5": "iPhone 8 Plus"
         ]
         return map[id] ?? id
