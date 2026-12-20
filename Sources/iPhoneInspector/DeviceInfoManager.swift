@@ -36,7 +36,7 @@
         } catch {
             return ("—", "—")
         }
-    }
+    
 
     static func isJailbroken() -> Bool {
         FileManager.default.fileExists(atPath: "/var/jb") ||
