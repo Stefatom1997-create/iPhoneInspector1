@@ -1,0 +1,26 @@
+name: iPhoneInspector
+options:
+  bundleIdPrefix: com.vibe
+
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    from: 0.9.19
+
+targets:
+  iPhoneInspector:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - Sources/iPhoneInspector
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.vibe.iphoneinspector
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_CFBundleDisplayName: iPhoneInspector
+      CODE_SIGNING_ALLOWED: NO
+      CODE_SIGN_STYLE: Manual
+    dependencies:
+      - package: ZIPFoundation
+      
